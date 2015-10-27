@@ -4,7 +4,7 @@ pyquebec is a Python package that aims to make it easy to write queries from the
 
 Unlike similar solutions in PyPI, pyquebec supports SQL Server _(actually, so far has only been tested in SQL Server :) so help to test with other RDBMS is appreciated!)_
 
-This documentation aims to help in two fronts:
+This documentation tries to provide help in two fronts:
 
 1. Start using pyquebec! It's quite simple ==> [pyquebec help](https://github.com/sebasmonia/pyquebec/wiki/Pyquebec-help)
 
