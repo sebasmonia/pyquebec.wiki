@@ -6,6 +6,6 @@ Unlike similar solutions in PyPI, pyquebec supports SQL Server _(actually, so fa
 
 This documentation aims to help in two fronts:
 
-1. Start using pyquebec! It's quite simple ==> Pyquebec help
+1. Start using pyquebec! It's quite simple ==> [pyquebec help](https://github.com/sebasmonia/pyquebec/wiki/Pyquebec-help)
 
 2. Understand how the package works, so you can create your own branch and play with it, submit fixes, improvements etc. ==> Pyquebec documentation
