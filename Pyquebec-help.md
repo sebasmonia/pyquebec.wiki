@@ -18,7 +18,7 @@ The simplest way to get information from the DB is using the ```exec_query``` me
 ```python
 results = another_db.exec_query("SELECT * FROM Users")
 ```
-The default behavior, is to read from the cursor the column names and return a list of ```namedtuple```. This makes the results readable, it's pretty lightweight, and makes further manipulation of the data with ```filter```, ```map```, etc. a breeze.
+The default behavior, is to get from the cursor the column names and return a list of ```namedtuple```. This makes the results readable, it's pretty lightweight, and makes further manipulation of the data with ```filter```, ```map```, etc. a breeze.
 
 ## Using the schema information
 
@@ -39,7 +39,10 @@ q = a_db.new_query()
 q.From(a_db.dbo.Users)
 q.inner_join(a_db.dbo.SomeTable).select().go()
 ```
-The queries support chaining until the call to ```go()``` which actually runs the query. There's also a ```preview()``` method to view the SQL generated to far. It is possible to make changes to the query, tweaking it until we get the desired result.
+The queries support chaining until the call to ```go()``` which actually runs the query and returns the results. There's also a ```preview()``` method to view the SQL generated to far. 
+
+It is possible to make changes to the query, tweaking it until we get the desired result, but the API for it has not been defined yet (the ```clear_section()``` method provides this now, but requires knowledge of how the query information is stored in the object).
+
 Since pyquebec is console-oriented, there convenience methods in the ```Table``` or ```Columns``` objects to get a query in less lines:
 
 ```python
@@ -47,9 +50,9 @@ Since pyquebec is console-oriented, there convenience methods in the ```Table```
 q = a_db.dbo.Users.From().inner_join(a_db.dbo.SomeTable).select()
 q.go()
 ```
-All the methods are self-explanatory, and quite flexible in their parameters. __link to QueryBuilder docs goes here__.
+All the methods are self-explanatory, and quite flexible in their parameters. Check the [QueryBuilder documentation] for more info on this.
 
-It is worth nothing that parameter-less calls to ```select``` and ```where``` are interactive, and present a simple interface based on the tables added to the query so far. They are still chainable, though.
+It is worth noting that parameter-less calls to ```select``` and ```where``` are interactive, and present a simple interface based on the tables added to the query so far. They are still chaineable, though.
 
 It's also very easy to export the information obtained to a CSV or view it in a searchable table in the browser:
 
