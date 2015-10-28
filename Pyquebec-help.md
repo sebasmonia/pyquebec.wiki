@@ -50,7 +50,7 @@ Since pyquebec is console-oriented, there convenience methods in the ```Table```
 q = a_db.dbo.Users.From().inner_join(a_db.dbo.SomeTable).select()
 q.go()
 ```
-All the methods are self-explanatory, and quite flexible in their parameters. Check the [QueryBuilder documentation] for more info on this.
+All the methods are self-explanatory, and quite flexible in their parameters. Check the [[QueryBuilder documentation|QueryBuilder-documentation]] for more info on this.
 
 It is worth noting that parameter-less calls to ```select``` and ```where``` are interactive, and present a simple interface based on the tables added to the query so far. They are still chaineable, though.
 
