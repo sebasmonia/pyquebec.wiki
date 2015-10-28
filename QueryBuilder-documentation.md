@@ -60,7 +60,7 @@ If no call to ```select``` is made, the query defaults to ```SELECT *```
 
 * ```where('string')```: just use ```string``` as the where clause. No questions asked.
 
-* ```where()```: prints all columns available and you type the were clause using {#} notation, and also {var_name} to include any variable in your environment.
+* ```where()```: prints all columns available and you type the where clause using {#} notation, and also {var_name} to include any variable in your environment.
 
 The parameter-less call is convenient to type less for the column names, and also if you are querying based on a previous result or external data:
 
