@@ -16,7 +16,7 @@ By default, pyquebec will attempt to load the schema information for the databas
 
 The simplest way to get information from the DB is using the ```exec_query``` method.
 ```python
-results = another_db.exec_query("SELECT * FROM Users")
+results = a_db.exec_query("SELECT * FROM Users")
 ```
 The default behavior, is to get from the cursor the column names and return a list of ```namedtuple```. This makes the results readable, it's pretty lightweight, and makes further manipulation of the data with ```filter```, ```map```, etc. a breeze.
 
@@ -47,7 +47,7 @@ Since pyquebec is console-oriented, there convenience methods in the ```Table```
 
 ```python
 # equivalent to previous sample
-q = a_db.dbo.Users.From().inner_join(a_db.dbo.SomeTable).select()
+q = a_db.dbo.Users.inner_join(a_db.dbo.SomeTable).select()
 q.go()
 ```
 All the methods are self-explanatory, and quite flexible in their parameters. Check the [[QueryBuilder documentation|QueryBuilder-documentation]] for more info on this.
@@ -67,7 +67,7 @@ df.to_html(a_query_result)
 ```
 The formatters work best with ```namedtuple``` lists, but also support lists of tuples, dicts, etc.
 
-That's all there is to pyquebec. If you find this tool useful, we recommend you go over the detailed QueryBuilder documentation to get a bit more mileage out of the package.
+That's all there is to pyquebec. If you find this tool useful, we recommend you go over the detailed [[QueryBuilder documentation|QueryBuilder-documentation]] to get a bit more mileage out of the package.
 
 
 
