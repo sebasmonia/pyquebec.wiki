@@ -8,8 +8,8 @@ This documentation tries to provide help in two fronts:
 
 ### Using pyquebec
 
-It's quite simple, read the [pyquebec help](https://github.com/sebasmonia/pyquebec/wiki/Pyquebec-help)
+It's quite simple, read the [[pyquebec help|Pyquebec-help]]
 
 ### Under the covers
 
-If you want to understand how the package works, so you can create your own branch and play with it, submit fixes, improvements etc. check the [pyquebec documentation]
+If you want to understand how the package works, so you can create your own branch and play with it, submit fixes, improvements etc. check the [[pyquebec reference|pyquebec-reference]]
