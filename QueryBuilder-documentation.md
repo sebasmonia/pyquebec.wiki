@@ -99,8 +99,9 @@ q1 = db.dbo.User.left_join(db.dbo.Table1)
 Column objects also have the same methods. The only difference is that the column on which you call the method is added to the SELECT list:
 
 ```python
-# get all the usernames
 from pyquebec import database, formatters as qf
+
+# get all the usernames
 q = db.dbo.Users.UserName.From()
 q.preview()
 'SELECT db.dbo.User.UserName FROM db.dbo.User'
