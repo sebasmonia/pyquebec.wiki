@@ -10,7 +10,7 @@ This documentation tries to provide help in two fronts:
 
 It's quite simple, read the [[pyquebec help|Pyquebec-help]].
 
-There's also a nice example of a [[useful set up|REPL-Setup-Sample]], includes code.
+There's also a nice example of a [[useful set up|Console-Setup-Sample]], includes ready to use code.
 
 ### Under the covers
 
