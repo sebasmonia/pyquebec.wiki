@@ -9,6 +9,7 @@ This documentation tries to provide help in two fronts:
 ### Using pyquebec
 
 It's quite simple, read the [[pyquebec help|Pyquebec-help]].
+
 There's also a nice example of a [[useful config|useful-config]], includes code.
 
 ### Under the covers
