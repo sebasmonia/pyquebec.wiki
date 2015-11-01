@@ -5,11 +5,11 @@
 The only thing we need to import is the ```databases``` module, to connect to a DB:
 
 ```python
-from pyquebec import databases
+from pyquebec import database
 
-a_db = databases.connect('MyAppDB')
+a_db = database.connect('MyAppDB')
 ```
-If the string is the name of an entry in the databases.ini file, ```connect``` will use it to instantiate the DataBase object. Otherwise it will try to use the parameter as a connection string.
+If the string is the name of an entry in the database.ini file, ```connect``` will use it to instantiate the DataBase object. Otherwise it will try to use the parameter as a connection string.
 By default, pyquebec will attempt to load the schema information for the database, which enables us to _sort of_ navigate it. 
 
 ## Simple querying
