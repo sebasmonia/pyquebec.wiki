@@ -1,5 +1,22 @@
 # How to use pyquebec
 
+## Installation
+
+Download from pip:
+
+```
+pip install pyquebec
+```
+
+or install directly from the sources:
+
+```
+python setup.py install
+```
+
+The setup of the INI file is a bit contrived right now, sorry about that :)
+The template will be in the same location that the files were "installed" to, so should be in site-packages.
+
 ## Connect to a database
 
 The only thing we need to import is the ```databases``` module, to connect to a DB:
