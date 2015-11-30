@@ -14,32 +14,36 @@ or install directly from the sources:
 python setup.py install
 ```
 
-The setup of the INI file is a bit contrived right now, sorry about that :)
-The template will be in the same location that the files were "installed" to, so should be in site-packages.
+The configuration templates for each DB engine will be in the same location that the files were "installed" to, so should be in site-packages. Right now (version 0.6.0) only MSSQL and SQLite are supported out of the box, so you'll need to add a new INI to this folder to support, for example, Oracle. And touch some code too :)
 
 ## Connect to a database
 
-The only thing we need to import is the ```databases``` module, to connect to a DB:
+The only thing we need to import is the ```pyquebec``` module. It exposes three functions: ```add```, ```open```, and ```refresh_cache```
 
 ```python
-from pyquebec import database
-
-a_db = database.connect('MyAppDB')
+from pyquebec import pyquebec
+# This step adds a configuration file and reads stored the schema in a .cache file
+db_name = pyquebec.add('name','connection string to db', 'MSSQL') # MSSQL or SQLite
+# After the first call to add, only the name is needed to use the DB again
+db_name = pyquebec.open('name')
+# if there were schema changes we can always use...
+db_name = pyquebec.refresh_cache('name')
 ```
-If the string is the name of an entry in the database.ini file, ```connect``` will use it to instantiate the DataBase object. Otherwise it will try to use the parameter as a connection string.
-By default, pyquebec will attempt to load the schema information for the database, which enables us to _sort of_ navigate it. 
+
+pyquebec stores a configuration file and the schema for the database in two files in "_homefolder_/.pyquebec"
+Having the database schema enables us to _sort of_ navigate it. 
 
 ## Simple querying
 
-The simplest way to get information from the DB is using the ```exec_query``` method.
+The simplest way to get information from the DB is using the ```exec_sql``` method.
 ```python
-results = a_db.exec_query("SELECT * FROM Users")
+results = a_db.exec_sql("SELECT * FROM Users")
 ```
 The default behavior, is to get from the cursor the column names and return a list of ```namedtuple```. This makes the results readable, it's pretty lightweight, and makes further manipulation of the data with ```filter```, ```map```, etc. a breeze.
 
 ## Using the schema information
 
-By default, the DataBase returned by ```connect``` will have a property for each schema in the database, the schemas will have their tables, and the tables the columns.
+By default, the DataBase returned by ```open``` will have a property for each schema in the database, the schemas will have their tables, and the tables the columns.
 This makes exploring the database using any kind an autocompletion quite handy. For example, with IPython, tabbing reveals all the tables for the schema:
 
 ```python
@@ -48,6 +52,8 @@ a_db.dbo. # press <TAB KEY>
 a_db.dbo.Users. # press <TAB KEY>
 # list of columns in Users #
 ```
+
+_NOTE: For databases that don't use schemas (like SQLite) the tables are directly in the database._
 
 Another advantage of getting the schema information is that we can use a ```QueryBuilder``` to write the queries easily from the console:
 
@@ -60,7 +66,7 @@ The queries support chaining until the call to ```go()``` which actually runs th
 
 It is possible to make changes to the query, tweaking it until we get the desired result, but the API for it has not been defined yet (the ```clear_section()``` method provides this now, but requires knowledge of how the query information is stored in the object).
 
-Since pyquebec is console-oriented, there convenience methods in the ```Table``` or ```Columns``` objects to get a query in less lines:
+Since pyquebec is console-oriented, there are convenience methods in the ```Table``` and ```Columns``` objects to get a query using less lines/keystrokes:
 
 ```python
 # equivalent to previous sample
