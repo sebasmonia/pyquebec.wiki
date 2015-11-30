@@ -4,11 +4,12 @@ A ```QueryBuilder``` object is returned from a call to ```new_query()``` on the 
 
 ## Building a query
 
-pyquebec doesn't let you build _really_ complex queries. You can always execute any SQL using ```DataBase.exec_query(SQL_string)```. 
+pyquebec doesn't let you build _really_ complex queries. You can always execute any SQL using ```DataBase.exec_sql(SQL_string)```. 
 However, in 80% of the cases you just want to get rows from a couple tables and play with the data, and in these situations, pyquebec is at its best.
 
 ```python
-db = database.connect('a_conn_string')
+from pyquebec import pyquebec
+db = database.open('db_name')
 q = db.new_query()
 q.From(db.dbo.Users)
 q.preview()
@@ -72,7 +73,7 @@ q = db.dbo.Users.From().where()
 2 - UserName
 3 - FirstName
 # listing continues
-Provide the where clause. You can use {#} to refer to columns and {var_name} to refer to any variable in your environment (using format notation for list/dict elements
+Provide the where clause. You can use {#} to refer to columns and {var_name} to refer to any variable in your environment (using format notation for list/dict elements)
 {3} = '{name}'  AND (UserID > {hundred} OR {2} IN ('Name', 'Name1') )
 
 q.preview()
@@ -99,13 +100,13 @@ q1 = db.dbo.User.left_join(db.dbo.Table1)
 Column objects also have the same methods. The only difference is that the column on which you call the method is added to the SELECT list:
 
 ```python
-from pyquebec import database, formatters as qf
+from pyquebec import pyquebec, formatters as qf
 
 # get all the usernames
 q = db.dbo.Users.UserName.From()
 q.preview()
 'SELECT db.dbo.User.UserName FROM db.dbo.User'
 query_result = q.go()
-# I just want the strings, not entire rows
-usernames = map(query_results, lambda x: x.username)
+# I just want the strings, not rows
+usernames = [x.username for x in query_result]
 ```
