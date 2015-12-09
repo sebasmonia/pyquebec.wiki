@@ -88,7 +88,6 @@ df.to_csv(a_query_result)
 # uses DataTables to make the information sortable and searchable!
 df.to_html(a_query_result)  
 ```
-The formatters work best with ```namedtuple``` lists, but also support lists of tuples, dicts, etc.
 
 That's all there is to pyquebec. If you find this tool useful, we recommend you go over the detailed [[QueryBuilder documentation|QueryBuilder-documentation]] to get a bit more mileage out of the package.
 
