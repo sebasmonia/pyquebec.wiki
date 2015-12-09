@@ -14,7 +14,7 @@ or install directly from the sources:
 python setup.py install
 ```
 
-The configuration templates for each DB engine will be in the same location that the files were "installed" to, so should be in site-packages. Right now (version 0.6.0) only MSSQL and SQLite are supported out of the box, so you'll need to add a new INI to this folder to support, for example, Oracle. And touch some code too :)
+The configuration templates for each DB engine will be in the same location that the files were "installed" to, so should be in site-packages. Right now (version 0.9.0) only MSSQL and SQLite are supported out of the box, so you'll need to add a new INI to this folder to support, for example, Oracle. And touch some code too :)
 
 ## Connect to a database
 
