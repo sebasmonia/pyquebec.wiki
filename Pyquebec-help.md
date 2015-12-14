@@ -22,9 +22,9 @@ The only thing we need to import is the ```pyquebec``` module. It exposes three 
 
 ```python
 from pyquebec import pyquebec
-# This step adds a configuration file and reads stored the schema in a .cache file
+# This step creates a .ini configuration file and reads the schema into a .cache file
 db_name = pyquebec.add('name','connection string to db', 'MSSQL') # MSSQL or SQLite
-# After the first call to add, only the name is needed to use the DB again
+# After the first call to add, only the name is required to use the DB again
 db_name = pyquebec.open('name')
 # if there were schema changes we can always use...
 db_name = pyquebec.refresh_cache('name')
