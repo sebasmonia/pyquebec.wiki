@@ -81,8 +81,6 @@ SELECT * FROM dbo.Users WHERE FirstName = 'Monty' AND (UserID > 100 OR UserName 
 ```
 ## Convenience methods
 
-### Tables
-
 Tables have ```From()```, ```inner_join()``` and ```left_join()``` methods. They use the invoking table as the first parameter.
 
 
