@@ -33,6 +33,8 @@ db_name = pyquebec.refresh_cache('name')
 pyquebec stores a configuration file and the schema for the database in two files in "_homefolder_/.pyquebec"
 Having the database schema enables us to _sort of_ navigate it. 
 
+When calling ```pyquebec.add```, if the engine is not specified, pyquebec will try to retrieve the schema using the INFORMATION_SCHEMA views in the most plain way possible. This should work for most DB engines (and even MSSQL, but if MSSQL is specified a few default schemas are excluded via the queries in the configuration for this engine).
+
 ## Simple querying
 
 The simplest way to get information from the DB is using the ```exec_sql``` method.
